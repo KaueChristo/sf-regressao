@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ordem_de_Servico__c</fullName>
+    <label>Ordem de Serviço</label>
+    <referenceTo>Ordem_de_Servico__c</referenceTo>
+    <relationshipLabel>Itens da OS</relationshipLabel>
+    <relationshipName>Itens_da_OS</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_Obrigatorio_Concluida</fullName>
+    <active>true</active>
+    <description>Exige valor total positivo ao marcar a Ordem de Serviço como Concluída.</description>
+    <errorConditionFormula>ISPICKVAL(Status__c, "Concluída") &amp;&amp; (ISBLANK(Valor_Total__c) || Valor_Total__c &lt;= 0)</errorConditionFormula>
+    <errorDisplayField>Valor_Total__c</errorDisplayField>
+    <errorMessage>Para concluir a Ordem de Serviço, informe um Valor Total maior que zero.</errorMessage>
+</ValidationRule>

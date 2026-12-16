@@ -1,0 +1,11 @@
+services:
+  regressao:
+    build: .
+    env_file: .env
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./secrets/server.key:/app/secrets/server.key:ro
+      - ./runs:/app/runs
+    ipc: host            # recomendado para o Chromium em container
+    restart: unless-stopped

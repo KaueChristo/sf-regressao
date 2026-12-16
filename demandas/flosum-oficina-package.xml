@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Oficina</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Carro__c</members>
+        <members>Ordem_de_Servico__c</members>
+        <members>Item_OS__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Carro__c.Ano_Valido</members>
+        <members>Ordem_de_Servico__c.Valor_Obrigatorio_Concluida</members>
+        <name>ValidationRule</name>
+    </types>
+    <types>
+        <members>Carro__c-Carro Layout</members>
+        <members>Ordem_de_Servico__c-Ordem de Serviço Layout</members>
+        <members>Item_OS__c-Item da OS Layout</members>
+        <name>Layout</name>
+    </types>
+    <version>62.0</version>
+</Package>

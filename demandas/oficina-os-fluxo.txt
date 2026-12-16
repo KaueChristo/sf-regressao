@@ -1,0 +1,12 @@
+# Fluxo Completo do App Oficina (Carro, Ordem de Serviço e Validation Rules)
+
+## Descrição
+Após o deploy do App Oficina na org Salesforce, validar os fluxos principais de cadastro de veículo (`Carro__c`), abertura de Ordem de Serviço (`Ordem_de_Servico__c`), adição de item (`Item_OS__c`) e bloqueios das Validation Rules.
+
+## Critérios de aceite
+- Criar uma Conta (Account) de apoio via API representando o cliente.
+- Cadastrar um novo Carro__c pelo Lightning (Placa, Cliente lookup, Marca, Modelo, Ano, Quilometragem) e conferir via API.
+- Tentar cadastrar Carro__c com Ano inválido (ex.: 1900) e validar que a Validation Rule Ano_Valido bloqueia o salvamento.
+- Abrir uma nova Ordem_de_Servico__c vinculada ao Carro__c e Cliente__c (Status Aberta, Tipo de Serviço Revisão, Valor Total, Data Prevista, Descrição) e conferir via API (@smoke).
+- Tentar salvar Ordem_de_Servico__c com Status Concluída e Valor Total 0 e validar que a Validation Rule Valor_Obrigatorio_Concluida bloqueia o salvamento.
+- Limpar toda massa criada (Item_OS__c, Ordem_de_Servico__c, Carro__c e Account) ao final.

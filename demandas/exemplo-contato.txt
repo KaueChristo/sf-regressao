@@ -1,0 +1,11 @@
+# Cadastro de Contato vinculado a uma Conta
+
+## Descrição
+Como usuário comercial no Salesforce Lightning, preciso cadastrar um novo Contato vinculado a uma Conta existente, preencher sobrenome, e-mail e cargo, e salvar o registro sem erros.
+
+## Critérios de aceite
+- Criar a Conta de apoio pela API antes de abrir a tela.
+- Abrir o modal de novo Contact no Lightning.
+- Preencher Last Name (obrigatório), vincular a Account no lookup, preencher Email e Title.
+- Salvar e confirmar via API que o Contact foi gravado com AccountId, LastName, Email e Title corretos.
+- Apagar Contact e Account no fim do teste.

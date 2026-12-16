@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marca__c</fullName>
+    <label>Marca</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Fiat</fullName><default>false</default><label>Fiat</label></value>
+            <value><fullName>Volkswagen</fullName><default>false</default><label>Volkswagen</label></value>
+            <value><fullName>Chevrolet</fullName><default>false</default><label>Chevrolet</label></value>
+            <value><fullName>Toyota</fullName><default>false</default><label>Toyota</label></value>
+            <value><fullName>Honda</fullName><default>false</default><label>Honda</label></value>
+            <value><fullName>Ford</fullName><default>false</default><label>Ford</label></value>
+            <value><fullName>Hyundai</fullName><default>false</default><label>Hyundai</label></value>
+            <value><fullName>Outro</fullName><default>false</default><label>Outro</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

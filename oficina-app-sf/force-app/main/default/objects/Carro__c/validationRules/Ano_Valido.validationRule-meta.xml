@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ano_Valido</fullName>
+    <active>true</active>
+    <description>Garante que o ano do veículo esteja em uma faixa realista.</description>
+    <errorConditionFormula>Ano__c &lt; 1950 || Ano__c &gt; 2030</errorConditionFormula>
+    <errorDisplayField>Ano__c</errorDisplayField>
+    <errorMessage>Informe um ano válido entre 1950 e 2030.</errorMessage>
+</ValidationRule>

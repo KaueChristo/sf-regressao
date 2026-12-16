@@ -1,0 +1,19 @@
+{
+  "name": "sf-regressao",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Testes de regressão Playwright para sandbox Salesforce, disparados pelo Flosum via Webhook",
+  "scripts": {
+    "consultar": "node scripts/consultar.js",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed --workers=1",
+    "report": "playwright show-report results/html",
+    "cleanup": "node scripts/cleanup.js",
+    "server": "node webhook/server.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
