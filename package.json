@@ -6,6 +6,7 @@
   "description": "Testes de regressão Playwright para sandbox Salesforce, disparados pelo Flosum via Webhook",
   "scripts": {
     "consultar": "node scripts/consultar.js",
+    "auditar": "node scripts/auditar-diff.js",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:headed": "playwright test --headed --workers=1",

@@ -142,12 +142,13 @@ Preencha `NOTIFY_WEBHOOK_URL` com a URL de webhook de entrada do canal (Slack, G
 
 ---
 
-## Agentes de Consulta e Criação de Testes (multiplataforma)
+## Agentes de Consulta, Criação e Auto-Adaptação de Testes (multiplataforma)
 
-O projeto possui dois agentes/skills em `.agents/skills/` (descobertos automaticamente pelo Antigravity) e conectores plugáveis em `lib/conectores/` para ler demandas de qualquer plataforma:
+O projeto possui **3 agentes/skills** em `.agents/skills/` (descobertos automaticamente pelo Antigravity) e conectores plugáveis em `lib/conectores/` para ler demandas de qualquer plataforma:
 
 - **Agente de Consulta** (`consulta-demanda` / `npm run consultar`): lê a demanda de **arquivo local** (`.txt`, `.md`, `.json`), **Jira**, **Flosum** (branch na org ou `package.xml`) ou **API HTTP/REST genérica** (GitHub Issues, Azure DevOps, Linear, ServiceNow, etc.), consulta os metadados reais da org Salesforce conectada e gera `contextos/<id>.txt`.
 - **Agente Criador de Testes** (`criar-teste-regressao`): lê `contextos/<id>.txt`, gera o `.spec.js` seguindo os padrões de `lib/lightning.js` e `lib/sfapi.js`, roda o Playwright contra a org e valida até passar.
+- **Agente Refatorador / Auto-Adaptador** (`refatorar-teste-regressao` / `npm run auditar`): compara a org atual (`Describe` + `UI API Layout` + `Validation Rules`) com os testes existentes e o último snapshot, diferencia **evolução intencional** (ex.: campo novo adicionado na tela) de **regressão real** (ex.: campo que sumiu sem aviso), refatora os testes quando intencional e valida no Playwright.
 
 ```powershell
 # A partir de arquivo .txt/.md
@@ -162,6 +163,10 @@ npm run consultar -- --flosum caminho/package.xml
 
 # A partir de qualquer plataforma REST (GitHub Issues, Azure DevOps, etc.)
 npm run consultar -- --url https://github.com/org/repo/issues/42
+
+# Auditar mudanças na tela/org vs testes existentes (para o Agente Refatorador)
+npm run auditar
+npm run auditar -- --salvar-snapshot
 ```
 
 ---
