@@ -5,11 +5,29 @@ description: >-
   contextos/<id>.txt gerado pelo Agente de Consulta, implementa o teste de
   regressão seguindo os padrões de lib/lightning.js e lib/sfapi.js, executa na
   org Salesforce conectada até passar e valida a limpeza da massa de teste.
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Write(tests/**/*.spec.js)
+  - Edit(tests/**/*.spec.js)
+  - Edit(scripts/cleanup.js)
+  - Bash(npx playwright test*)
+  - Bash(npm test*)
+  - Bash(npm run test:smoke*)
+  - Bash(npm run cleanup)
+  - Bash(npm run validar-escopo)
 ---
 
 # Agente Criador de Testes (`criar-teste-regressao`)
 
 Seu papel é **transformar o dossiê `contextos/<id>.txt` em testes Playwright estáveis, limpos e validados na org real**.
+
+## Escopo de Ferramentas e Restrições (Menor Privilégio)
+
+- **Leitura/Busca (`Read`, `Grep`, `Glob`)**: permitido em `contextos/`, `lib/`, `tests/`, `results/artifacts/` e `playwright.config.js`. **Proibido** ler ou exibir credenciais de `.env`, `.auth/` ou `secrets/`.
+- **Escrita (`Write`/`Edit`)**: restrito a `tests/**/*.spec.js` e `scripts/cleanup.js`. **Proibido** alterar `lib/org.js` (trava anti-produção), `webhook/server.js`, `Dockerfile` ou metadados da org.
+- **Terminal (`Bash`)**: restrito a `npx playwright test`, `npm test`, `npm run test:smoke`, `npm run cleanup` e `npm run validar-escopo`. **Proibido** rodar `sf project deploy`, alterar orgs de Produção ou executar `git push --force`.
 
 ## Pré-requisito obrigatório
 

@@ -19,6 +19,21 @@ Sempre que o usuário pedir para criar, auditar ou adaptar testes de regressão 
    - **Diferencia evolução intencional de regressão real**: só adapta o teste automaticamente quando a mudança é intencional (ex.: novo campo adicionado na tela, novo Record Type, nova Validation Rule); se algo sumiu sem aviso, alerta como regressão real antes de alterar o teste.
    - Reexecuta no Playwright até passar e atualiza o snapshot (`npm run auditar -- --salvar-snapshot`).
 
+## Matriz de Escopo e Ferramentas (Menor Privilégio)
+
+| Agente | Leitura / Busca (`Read`, `Grep`, `Glob`) | Escrita (`Write`, `Edit`) | Terminal (`Bash`) |
+|---|---|---|---|
+| **Consulta** (`consulta-demanda`) | `demandas/`, `contextos/`, `lib/`, `tests/` | Apenas `contextos/*.txt` | Apenas `npm run consultar` |
+| **Criador** (`criar-teste-regressao`) | `contextos/`, `lib/`, `tests/`, `results/` | Apenas `tests/**/*.spec.js`, `scripts/cleanup.js` | `npx playwright test`, `npm test`, `npm run cleanup`, `npm run validar-escopo` |
+| **Refatorador** (`refatorar-teste-regressao`) | `contextos/`, `tests/`, `lib/`, `results/` | `tests/**/*.spec.js`, `scripts/cleanup.js` (e `lib/lightning.js` só para helpers) | `npm run auditar`, `npm run consultar`, `npx playwright test`, `npm run cleanup`, `npm run validar-escopo` |
+
+### Proibições globais (nenhum agente pode executar)
+- Alterar metadados na org Salesforce (`sf project deploy`, criar/deletar campos ou Validation Rules).
+- Ler ou imprimir segredos/tokens de `.env`, `.auth/` ou `secrets/`.
+- Remover a trava anti-produção em `lib/org.js`.
+- Executar comandos destrutivos (`git push --force`, `rm -rf` fora de `results/`/`runs/`).
+- Remover asserções de `[QUEBRA]` sem confirmação explícita (humana ou documentada na demanda).
+
 ## Regras técnicas invioláveis
 
 - **Segurança de org**: nunca desabilitar a trava de produção em `lib/org.js` (apenas Sandbox ou Developer Edition).

@@ -6,11 +6,29 @@ description: >-
   Validation Rules) e os testes Playwright existentes, diferencia evolução
   intencional de regressão real, refatora os testes automaticamente quando a
   mudança é intencional e reexecuta até passar.
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit(tests/**/*.spec.js)
+  - Edit(scripts/cleanup.js)
+  - Edit(lib/lightning.js)
+  - Bash(npm run auditar*)
+  - Bash(npm run consultar*)
+  - Bash(npx playwright test*)
+  - Bash(npm run cleanup)
+  - Bash(npm run validar-escopo)
 ---
 
 # Agente Refatorador / Auto-Adaptador (`refatorar-teste-regressao`)
 
 Seu papel é **manter a suíte de testes sempre sincronizada com as evoluções legítimas da org Salesforce — sem nunca mascarar uma regressão real**.
+
+## Escopo de Ferramentas e Restrições (Menor Privilégio)
+
+- **Leitura/Busca (`Read`, `Grep`, `Glob`)**: permitido em `contextos/`, `tests/`, `lib/` e `results/artifacts/`. **Proibido** ler ou expor tokens/senhas de `.env`, `.auth/` ou `secrets/`.
+- **Escrita (`Write`/`Edit`)**: restrito a `tests/**/*.spec.js`, `scripts/cleanup.js` e (somente para helpers reutilizáveis) `lib/lightning.js`. **Proibido** alterar `lib/org.js`, metadados da org ou desabilitar travas de segurança.
+- **Terminal (`Bash`)**: restrito a `npm run auditar`, `npm run consultar`, `npx playwright test`, `npm run cleanup` e `npm run validar-escopo`. **Proibido** rodar `sf project deploy` ou `git push --force`.
 
 ## Quando usar
 

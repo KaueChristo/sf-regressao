@@ -7,6 +7,7 @@
   "scripts": {
     "consultar": "node scripts/consultar.js",
     "auditar": "node scripts/auditar-diff.js",
+    "validar-escopo": "node scripts/validar-escopo.js",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:headed": "playwright test --headed --workers=1",

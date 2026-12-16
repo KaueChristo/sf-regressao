@@ -167,6 +167,9 @@ npm run consultar -- --url https://github.com/org/repo/issues/42
 # Auditar mudanças na tela/org vs testes existentes (para o Agente Refatorador)
 npm run auditar
 npm run auditar -- --salvar-snapshot
+
+# Validar escopo dos agentes, trava anti-produção, segredos e boas práticas dos testes
+npm run validar-escopo
 ```
 
 ---

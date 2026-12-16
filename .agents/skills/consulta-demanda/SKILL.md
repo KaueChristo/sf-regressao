@@ -6,11 +6,23 @@ description: >-
   GitHub Issues ou qualquer API REST, consulta metadados reais da org Salesforce
   conectada e gera um arquivo estruturado contextos/<id>.txt para o agente
   criador de testes.
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Write(contextos/*.txt)
+  - Bash(npm run consultar*)
 ---
 
 # Agente de Consulta (`consulta-demanda`)
 
 Seu papel é **coletar e estruturar todo o contexto real** antes que qualquer teste Playwright seja escrito.
+
+## Escopo de Ferramentas e Restrições (Menor Privilégio)
+
+- **Leitura/Busca (`Read`, `Grep`, `Glob`)**: permitido em `demandas/`, `contextos/`, `lib/`, `tests/` e `README.md`. **Proibido** ler ou imprimir segredos de `.env`, `.auth/` ou `secrets/`.
+- **Escrita (`Write`/`Edit`)**: restrito exclusivamente a `contextos/*.txt`. **Proibido** alterar testes (`tests/`), bibliotecas (`lib/`) ou metadados Salesforce (`oficina-app-sf/`).
+- **Terminal (`Bash`)**: restrito a `npm run consultar` (operações somente leitura na org e conectores). **Proibido** rodar `sf project deploy`, `playwright test`, `git push` ou comandos que criem/apaguem registros na org.
 
 ## Quando usar
 
